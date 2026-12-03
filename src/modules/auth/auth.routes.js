@@ -18,6 +18,7 @@ import {
   loginValidator,
   updateProfileValidator,
   changePasswordValidator,
+  createAdminValidator,
 } from './auth.validator.js';
 
 const router = Router();
@@ -32,7 +33,7 @@ router.patch('/change-password', verifyJWT, validate(changePasswordValidator), c
 
 // Admin User Management
 router.get('/users', verifyJWT, getUsers);
-router.post('/users', verifyJWT, createAdminUser);
+router.post('/users', verifyJWT, validate(createAdminValidator), createAdminUser);
 router.patch('/users/:id/toggle-status', verifyJWT, toggleUserStatus);
 router.delete('/users/:id', verifyJWT, deleteUser);
 

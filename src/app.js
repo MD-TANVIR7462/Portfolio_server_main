@@ -22,6 +22,7 @@ import testimonialRoutes from './modules/testimonial/testimonial.routes.js';
 import blogRoutes from './modules/blog/blog.routes.js';
 import courseRoutes from './modules/course/course.routes.js';
 import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
+import uploadRoutes from './modules/upload/upload.routes.js';
 
 import { connectDB } from './config/db.js';
 
@@ -71,8 +72,8 @@ app.use(async (req, res, next) => {
   }
 });
 
-app.use(express.json({ limit: '1mb' }));
-app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(cookieParser());
 app.use(mongoSanitize());
 app.use(compression());
@@ -100,6 +101,7 @@ app.use('/api/v1/testimonials', testimonialRoutes);
 app.use('/api/v1/blog', blogRoutes);
 app.use('/api/v1/courses', courseRoutes);
 app.use('/api/v1/admin', dashboardRoutes);
+app.use('/api/v1/upload', uploadRoutes);
 
 // 404 handler
 app.use('*', (req, res) => {

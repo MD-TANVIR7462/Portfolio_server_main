@@ -41,6 +41,9 @@ JWT_ACCESS_EXPIRY=15m
 JWT_REFRESH_EXPIRY=7d
 ADMIN_EMAIL=admin@portfolio.com
 ADMIN_PASSWORD=adminpassword123
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
 
 ## 📦 Installation & Running
