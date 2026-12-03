@@ -6,6 +6,7 @@ import {
   getRelatedProjectsService,
   createProjectService,
   updateProjectService,
+  quickUpdateProjectService,
   deleteProjectService,
   reorderProjectsService,
 } from './project.service.js';
@@ -32,6 +33,11 @@ export const createProject = asyncHandler(async (req, res) => {
 
 export const updateProject = asyncHandler(async (req, res) => {
   const project = await updateProjectService(req.params.id, req.body);
+  return res.status(200).json(new ApiResponse(200, project, 'Project updated successfully'));
+});
+
+export const quickUpdateProject = asyncHandler(async (req, res) => {
+  const project = await quickUpdateProjectService(req.params.id, req.body);
   return res.status(200).json(new ApiResponse(200, project, 'Project updated successfully'));
 });
 

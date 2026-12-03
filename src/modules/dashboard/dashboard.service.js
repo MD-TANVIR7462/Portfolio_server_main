@@ -3,6 +3,7 @@ import { Skill } from '../skill/skill.model.js';
 import { Experience } from '../experience/experience.model.js';
 import { Blog } from '../blog/blog.model.js';
 import { Course } from '../course/course.model.js';
+import { Gallery } from '../gallery/gallery.model.js';
 import { Contact } from '../contact/contact.model.js';
 import { Testimonial } from '../testimonial/testimonial.model.js';
 
@@ -13,6 +14,7 @@ export const getAdminStatsService = async () => {
     totalExperiences,
     totalBlogs,
     totalCourses,
+    totalGallery,
     totalTestimonials,
     unreadContacts,
     totalContacts,
@@ -22,6 +24,7 @@ export const getAdminStatsService = async () => {
     Experience.countDocuments(),
     Blog.countDocuments(),
     Course.countDocuments(),
+    Gallery.countDocuments(),
     Testimonial.countDocuments(),
     Contact.countDocuments({ status: 'unread' }),
     Contact.countDocuments(),
@@ -35,6 +38,7 @@ export const getAdminStatsService = async () => {
     totalExperiences,
     totalBlogs,
     totalCourses,
+    totalGallery,
     totalTestimonials,
     unreadContacts,
     totalContacts,

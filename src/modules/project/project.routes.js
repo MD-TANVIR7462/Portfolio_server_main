@@ -5,6 +5,7 @@ import {
   getRelatedProjects,
   createProject,
   updateProject,
+  quickUpdateProject,
   deleteProject,
   reorderProjects,
 } from './project.controller.js';
@@ -19,8 +20,9 @@ router.get('/', getProjects);
 router.get('/related/:slug', getRelatedProjects);
 router.get('/:slug', getProjectBySlug);
 router.post('/', verifyJWT, verifyAdmin, validate(projectValidator), createProject);
+router.patch('/reorder', verifyJWT, verifyAdmin, reorderProjects);
+router.patch('/:id/quick', verifyJWT, verifyAdmin, quickUpdateProject);
 router.put('/:id', verifyJWT, verifyAdmin, validate(projectValidator), updateProject);
 router.delete('/:id', verifyJWT, verifyAdmin, deleteProject);
-router.patch('/reorder', verifyJWT, verifyAdmin, reorderProjects);
 
 export default router;

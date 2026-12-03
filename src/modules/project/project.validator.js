@@ -10,4 +10,8 @@ export const projectValidator = [
   body('githubServerUrl').optional({ checkFalsy: true }),
   body('startDate').optional({ checkFalsy: true }),
   body('endDate').optional({ checkFalsy: true }),
+  body('order').optional({ checkFalsy: true }).isNumeric().withMessage('Order must be a number'),
+  body('isActive').optional().isBoolean(),
+  body('featured').optional().isBoolean(),
+  body('status').optional().isIn(['ongoing', 'completed']),
 ];

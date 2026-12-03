@@ -21,6 +21,7 @@ import educationRoutes from './modules/education/education.routes.js';
 import testimonialRoutes from './modules/testimonial/testimonial.routes.js';
 import blogRoutes from './modules/blog/blog.routes.js';
 import courseRoutes from './modules/course/course.routes.js';
+import galleryRoutes from './modules/gallery/gallery.routes.js';
 import dashboardRoutes from './modules/dashboard/dashboard.routes.js';
 import uploadRoutes from './modules/upload/upload.routes.js';
 
@@ -100,6 +101,7 @@ app.use('/api/v1/education', educationRoutes);
 app.use('/api/v1/testimonials', testimonialRoutes);
 app.use('/api/v1/blog', blogRoutes);
 app.use('/api/v1/courses', courseRoutes);
+app.use('/api/v1/gallery', galleryRoutes);
 app.use('/api/v1/admin', dashboardRoutes);
 app.use('/api/v1/upload', uploadRoutes);
 
